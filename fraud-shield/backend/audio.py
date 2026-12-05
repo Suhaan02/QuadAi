@@ -1,6 +1,8 @@
 """
-In-Memory Audio Validation and Transcription via Gemini Multimodal API.
+Audio Transcription Module using google-genai SDK.
+Processes uploaded/recorded audio in memory with automatic retry & model fallback on 503 spikes.
 """
+import time
 import streamlit as st
 from google import genai
 from google.genai import types
@@ -12,36 +14,46 @@ MIME_MAP = {
     "ogg": "audio/ogg",
 }
 
+TRANSCRIPTION_PROMPT = (
+    "Transcribe this phone call or voice recording verbatim in its original spoken language "
+    "(English, Hindi, or Hinglish). Return ONLY the exact spoken words with proper punctuation, "
+    "and do not add commentary or translation."
+)
+
 
 def transcribe_audio(uploaded_file) -> str:
-    """Transcribes uploaded/recorded audio bytes in memory without saving to disk."""
+    """Transcribes audio bytes in memory with automatic 503 retry and fallback."""
     api_key = st.secrets.get("GEMINI_API_KEY", "")
     if not api_key or api_key == "YOUR_GEMINI_API_KEY_HERE":
         raise ValueError("Missing GEMINI_API_KEY in .streamlit/secrets.toml")
 
-    file_name = getattr(uploaded_file, "name", "recording.wav")
-    ext = file_name.rsplit(".", 1)[-1].lower() if "." in file_name else "wav"
-    mime_type = MIME_MAP.get(ext, "audio/wav")
-
-    audio_bytes = uploaded_file.getvalue()
-    if not audio_bytes:
-        raise ValueError("Uploaded audio file is empty.")
-
     client = genai.Client(api_key=api_key)
+    file_ext = uploaded_file.name.rsplit(".", 1)[-1].lower() if "." in uploaded_file.name else "wav"
+    mime_type = MIME_MAP.get(file_ext, "audio/wav")
+    audio_bytes = uploaded_file.getvalue()
 
-    prompt = (
-        "Transcribe this call recording or voice message verbatim. "
-        "The speaker may use English, Hindi, or mixed Hinglish. "
-        "Keep Hindi words in Devanagari or clear Roman Hindi as spoken, and do NOT translate "
-        "names, phone numbers, amounts, or agencies. Output ONLY the transcript text."
-    )
+    audio_part = types.Part.from_bytes(data=audio_bytes, mime_type=mime_type)
+    models_to_try = ["gemini-3.5-flash-lite", "gemini-2.5-flash", "gemini-2.5-flash-lite"]
 
-    response = client.models.generate_content(
-        model="gemini-3.5-flash-lite",
-        contents=[
-            types.Part.from_bytes(data=audio_bytes, mime_type=mime_type),
-            prompt,
-        ],
-    )
+    last_err = None
+    for model_name in models_to_try:
+        for attempt in range(2):
+            try:
+                response = client.models.generate_content(
+                    model=model_name,
+                    contents=[TRANSCRIPTION_PROMPT, audio_part],
+                    config=types.GenerateContentConfig(temperature=0.1),
+                )
+                transcript = (response.text or "").strip()
+                if not transcript:
+                    raise ValueError("No speech detected in the audio file.")
+                return transcript
+            except Exception as err:
+                last_err = err
+                err_str = str(err)
+                if "503" in err_str or "UNAVAILABLE" in err_str or "429" in err_str:
+                    time.sleep(1.2)
+                    continue
+                raise
 
-    return (response.text or "").strip()
+    raise RuntimeError(f"Audio transcription temporarily busy across models. Last error: {last_err}")

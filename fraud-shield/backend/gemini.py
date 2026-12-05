@@ -106,16 +106,31 @@ def analyze_scam(
         f"--- BEGIN UNTRUSTED INPUT ---\n{text}\n--- END UNTRUSTED INPUT ---"
     )
 
-    response = client.models.generate_content(
-        model="gemini-3.5-flash-lite",
-        contents=prompt,
-        config=types.GenerateContentConfig(
-            system_instruction=SYSTEM_INSTRUCTION,
-            response_mime_type="application/json",
-            response_schema=ScamAnalysisResult,
-            temperature=0.2,
-        ),
-    )
+    import time
+    models_to_try = ["gemini-3.5-flash-lite", "gemini-2.5-flash", "gemini-2.5-flash-lite"]
+    last_err = None
+    for model_name in models_to_try:
+        for attempt in range(2):
+            try:
+                response = client.models.generate_content(
+                    model=model_name,
+                    contents=prompt,
+                    config=types.GenerateContentConfig(
+                        system_instruction=SYSTEM_INSTRUCTION,
+                        response_mime_type="application/json",
+                        response_schema=ScamAnalysisResult,
+                        temperature=0.2,
+                    ),
+                )
+                parsed: ScamAnalysisResult = response.parsed
+                return _normalize_risk(parsed.model_dump())
+            except Exception as err:
+                last_err = err
+                if "503" in str(err) or "UNAVAILABLE" in str(err) or "429" in str(err):
+                    time.sleep(1.2)
+                    continue
+                raise
 
+    raise RuntimeError(f"Analysis service temporarily busy. Last error: {last_err}")
     parsed: ScamAnalysisResult = response.parsed
     return _normalize_risk(parsed.model_dump())

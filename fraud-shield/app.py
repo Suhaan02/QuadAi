@@ -1,5 +1,5 @@
 """
-FRAUD SHIELD - Production Bilingual Frontend Application (Streamlit)
+FRAUD SHIELD - Soft Light-Themed Bilingual Frontend Application (Streamlit)
 Hackathon: PromptWars x Quad Bengaluru
 Main Highlight: Bilingual (English + हिंदी) AI Voice-Clone & Family Emergency Panic-Call Defense
 ("Verify the Situation, Not the Voice") + Live Speakerphone Co-Pilot + GPS Location Mismatch Radar
@@ -12,10 +12,10 @@ from backend.audio import transcribe_audio
 from backend.speech import generate_speech
 
 # ==============================================================================
-# 1. PAGE CONFIGURATION & MODERN CYBERSECURITY CSS
+# 1. PAGE CONFIGURATION & SOFT, FRIENDLY LIGHT CSS
 # ==============================================================================
 st.set_page_config(
-    page_title="Fraud Shield | Verify the Situation, Not the Voice",
+    page_title="Fraud Shield | Family Call & Message Safety",
     page_icon="🛡️",
     layout="centered",
     initial_sidebar_state="collapsed",
@@ -24,10 +24,11 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
     html, body, [class*="css"] {
-        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        color: #1E293B;
     }
 
     #MainMenu {visibility: hidden;}
@@ -35,270 +36,283 @@ st.markdown(
     header {background: transparent !important;}
 
     .block-container {
-        padding-top: 1.4rem;
+        padding-top: 1.5rem;
         padding-bottom: 3.5rem;
-        max-width: 850px;
+        max-width: 820px;
     }
 
-    /* Hero Banner */
+    /* Warm, Calm Hero Banner */
     .hero-container {
-        background: radial-gradient(circle at top right, rgba(16, 185, 129, 0.18), transparent 55%),
-                    linear-gradient(145deg, #16213E 0%, #0B132B 100%);
-        border: 1px solid rgba(58, 80, 107, 0.75);
-        border-top: 3px solid #10B981;
-        border-radius: 16px;
-        padding: 1.45rem 1.7rem;
-        margin-bottom: 1.1rem;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        background: linear-gradient(135deg, #FFFFFF 0%, #F0FDFA 60%, #ECFDF5 100%);
+        border: 1px solid #CCFBF1;
+        border-top: 4px solid #0D9488;
+        border-radius: 20px;
+        padding: 1.6rem 1.8rem;
+        margin-bottom: 1.15rem;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
     }
     .hero-pill {
         display: inline-block;
-        background: rgba(16, 185, 129, 0.15);
-        color: #34D399;
-        border: 1px solid rgba(16, 185, 129, 0.4);
-        font-size: 0.72rem;
+        background: #CCFBF1;
+        color: #0F766E;
+        font-size: 0.78rem;
         font-weight: 700;
-        letter-spacing: 1.1px;
-        padding: 0.25rem 0.75rem;
+        padding: 0.3rem 0.85rem;
         border-radius: 999px;
-        text-transform: uppercase;
-        margin-bottom: 0.55rem;
+        margin-bottom: 0.65rem;
     }
     .hero-header-row {
         display: flex;
         align-items: center;
-        gap: 0.8rem;
+        gap: 0.85rem;
     }
     .hero-title {
-        font-size: 2.1rem;
+        font-size: 2.05rem;
         font-weight: 800;
-        color: #F8FAFC;
+        color: #0F172A;
         margin: 0;
-        letter-spacing: -0.5px;
+        letter-spacing: -0.4px;
     }
     .hero-tagline {
-        font-size: 1.05rem;
-        font-weight: 600;
-        color: #34D399;
+        font-size: 1.08rem;
+        font-weight: 700;
+        color: #0D9488;
         margin-top: 0.3rem;
-        margin-bottom: 0.4rem;
+        margin-bottom: 0.45rem;
     }
     .hero-desc {
-        font-size: 0.92rem;
-        color: #94A3B8;
+        font-size: 0.98rem;
+        color: #475569;
         margin: 0;
-        line-height: 1.5;
+        line-height: 1.6;
     }
 
     /* Active Family Safe-Word & GPS Vault Strip */
     .vault-strip {
-        background: linear-gradient(135deg, rgba(56, 189, 248, 0.12) 0%, rgba(16, 185, 129, 0.10) 100%);
-        border: 1px solid rgba(56, 189, 248, 0.38);
-        border-radius: 12px;
-        padding: 0.75rem 1.05rem;
-        margin-bottom: 0.9rem;
-        font-size: 0.85rem;
-        color: #E2E8F0;
-        line-height: 1.5;
-    }
-
-    /* Live Speakerphone Co-Pilot Prompt Card */
-    .copilot-card {
-        background: linear-gradient(135deg, rgba(245, 158, 11, 0.14) 0%, rgba(30, 41, 59, 0.88) 100%);
-        border: 1.5px solid rgba(245, 158, 11, 0.55);
-        border-radius: 12px;
-        padding: 0.95rem 1.15rem;
-        margin-bottom: 0.95rem;
-        color: #FEF3C7;
-        font-size: 0.92rem;
-        line-height: 1.55;
-    }
-
-    /* GPS Location Mismatch Card */
-    .gps-mismatch-card {
-        background: linear-gradient(135deg, rgba(239, 68, 68, 0.15) 0%, rgba(15, 23, 42, 0.92) 100%);
-        border: 1.5px solid #EF4444;
+        background-color: #FFFFFF;
+        border: 1px solid #CBD5E1;
+        border-left: 4px solid #0D9488;
         border-radius: 14px;
+        padding: 0.8rem 1.1rem;
+        margin-bottom: 0.9rem;
+        font-size: 0.92rem;
+        color: #334155;
+        line-height: 1.55;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+
+    /* Soft Warm Co-Pilot Guide Card */
+    .copilot-card {
+        background-color: #FFFBEB;
+        border: 1px solid #FDE68A;
+        border-left: 4px solid #F59E0B;
+        border-radius: 16px;
         padding: 1.05rem 1.25rem;
-        margin: 0.95rem 0;
+        margin-bottom: 1rem;
+        color: #78350F;
+        font-size: 0.97rem;
+        line-height: 1.65;
+    }
+
+    /* GPS Location Mismatch Card (Soft Light Styling) */
+    .gps-mismatch-card {
+        background-color: #FEF2F2;
+        border: 1.5px solid #FCA5A5;
+        border-radius: 18px;
+        padding: 1.15rem 1.3rem;
+        margin: 1rem 0;
+        box-shadow: 0 4px 14px rgba(239, 68, 68, 0.06);
     }
     .gps-header {
         font-weight: 800;
-        color: #FCA5A5;
-        font-size: 0.95rem;
-        text-transform: uppercase;
-        letter-spacing: 0.6px;
-        margin-bottom: 0.65rem;
+        color: #B91C1C;
+        font-size: 0.96rem;
+        margin-bottom: 0.75rem;
     }
     .gps-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 0.8rem;
+        gap: 0.85rem;
     }
     .gps-cell-real {
-        background: rgba(16, 185, 129, 0.12);
-        border: 1px solid rgba(16, 185, 129, 0.45);
-        border-radius: 10px;
-        padding: 0.75rem;
+        background: #ECFDF5;
+        border: 1px solid #A7F3D0;
+        border-radius: 12px;
+        padding: 0.85rem;
     }
     .gps-cell-fake {
-        background: rgba(239, 68, 68, 0.14);
-        border: 1px solid rgba(239, 68, 68, 0.45);
-        border-radius: 10px;
-        padding: 0.75rem;
+        background: #FFFFFF;
+        border: 1px solid #FECACA;
+        border-radius: 12px;
+        padding: 0.85rem;
     }
 
-    /* Tabs Styling */
+    /* Friendly Pill Tabs */
     .stTabs [data-baseweb="tab-list"] {
         gap: 8px;
-        background-color: #111A33;
+        background-color: #E2E8F0;
         padding: 6px;
-        border-radius: 12px;
-        border: 1px solid #263556;
+        border-radius: 14px;
     }
     .stTabs [data-baseweb="tab"] {
-        border-radius: 8px;
-        padding: 0.55rem 1.15rem;
+        border-radius: 10px;
+        padding: 0.6rem 1.2rem;
         font-weight: 600;
-        color: #94A3B8;
+        font-size: 0.96rem;
+        color: #475569;
     }
     .stTabs [aria-selected="true"] {
-        background-color: #1E2D4D !important;
-        color: #34D399 !important;
+        background-color: #FFFFFF !important;
+        color: #0F766E !important;
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
     }
 
-    /* Results Cards */
+    /* Results Top Score Card */
     .result-hero-card {
-        background: linear-gradient(145deg, #16213E 0%, #0F172A 100%);
-        border: 1px solid #2D3F63;
-        border-radius: 16px;
-        padding: 1.4rem;
+        background-color: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 20px;
+        padding: 1.45rem;
         margin-bottom: 1rem;
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
     }
     .risk-badge {
         display: inline-block;
-        padding: 0.4rem 1rem;
+        padding: 0.42rem 1.05rem;
         border-radius: 999px;
         font-weight: 800;
         font-size: 0.95rem;
-        letter-spacing: 0.9px;
-        text-transform: uppercase;
+        letter-spacing: 0.5px;
         margin-bottom: 0.55rem;
     }
     .risk-high {
-        background-color: rgba(239, 68, 68, 0.16);
-        color: #FCA5A5;
-        border: 1.5px solid #EF4444;
+        background-color: #FEE2E2;
+        color: #B91C1C;
+        border: 1.5px solid #F87171;
     }
     .risk-medium {
-        background-color: rgba(245, 158, 11, 0.16);
-        color: #FCD34D;
-        border: 1.5px solid #F59E0B;
+        background-color: #FEF3C7;
+        color: #B45309;
+        border: 1.5px solid #FBBF24;
     }
     .risk-low {
-        background-color: rgba(16, 185, 129, 0.16);
-        color: #6EE7B7;
-        border: 1.5px solid #10B981;
+        background-color: #D1FAE5;
+        color: #065F46;
+        border: 1.5px solid #34D399;
     }
 
-    /* Big Calm-Down & Callback Banner */
+    /* Calm-Down & Callback Banner */
     .callback-box {
-        background: linear-gradient(135deg, rgba(239, 68, 68, 0.22) 0%, rgba(127, 29, 29, 0.32) 100%);
-        border: 2px solid #EF4444;
-        border-radius: 14px;
-        padding: 1.2rem 1.35rem;
+        background-color: #FEF2F2;
+        border: 2px solid #F87171;
+        border-radius: 18px;
+        padding: 1.25rem 1.4rem;
         margin: 1rem 0;
     }
     .callback-title {
-        color: #FFFFFF;
+        color: #991B1B;
         font-weight: 800;
-        font-size: 1.15rem;
-        margin-bottom: 0.35rem;
+        font-size: 1.18rem;
+        margin-bottom: 0.4rem;
     }
     .callback-sub {
-        color: #FECACA;
-        font-size: 0.95rem;
-        line-height: 1.5;
+        color: #7F1D1D;
+        font-size: 1rem;
+        line-height: 1.6;
     }
 
     /* Summary & Flag Cards */
     .summary-card {
-        background-color: #16213E;
-        border: 1px solid #2D3F63;
-        border-left: 4px solid #38BDF8;
-        border-radius: 12px;
-        padding: 1.1rem 1.25rem;
-        color: #F1F5F9;
-        font-size: 0.98rem;
-        line-height: 1.6;
+        background-color: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-left: 4px solid #0284C7;
+        border-radius: 14px;
+        padding: 1.15rem 1.3rem;
+        color: #1E293B;
+        font-size: 1.02rem;
+        line-height: 1.65;
         margin-bottom: 1rem;
+        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
     }
     .flag-card {
-        background-color: #16213E;
-        border: 1px solid #2D3F63;
+        background-color: #FFFFFF;
+        border: 1px solid #E2E8F0;
         border-left: 4px solid #EF4444;
-        border-radius: 12px;
-        padding: 1rem 1.2rem;
-        margin-bottom: 0.8rem;
+        border-radius: 14px;
+        padding: 1.05rem 1.25rem;
+        margin-bottom: 0.85rem;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
     }
     .flag-indicator {
         font-weight: 700;
-        color: #F8FAFC;
-        font-size: 0.98rem;
+        color: #0F172A;
+        font-size: 1.02rem;
     }
     .flag-evidence {
         font-style: italic;
-        color: #FCA5A5;
-        background-color: rgba(11, 19, 43, 0.75);
-        border: 1px solid rgba(239, 68, 68, 0.25);
-        padding: 0.45rem 0.75rem;
-        border-radius: 6px;
+        color: #991B1B;
+        background-color: #FEF2F2;
+        border: 1px solid #FECACA;
+        padding: 0.5rem 0.8rem;
+        border-radius: 8px;
         margin: 0.5rem 0;
-        font-size: 0.88rem;
+        font-size: 0.93rem;
     }
     .flag-reason {
-        color: #CBD5E1;
-        font-size: 0.9rem;
+        color: #475569;
+        font-size: 0.95rem;
         margin: 0;
+        line-height: 1.5;
     }
     .action-step {
-        background-color: rgba(16, 185, 129, 0.08);
-        border: 1px solid rgba(16, 185, 129, 0.28);
-        border-radius: 10px;
-        padding: 0.75rem 1rem;
-        margin-bottom: 0.55rem;
-        color: #F1F5F9;
-        font-size: 0.94rem;
+        background-color: #F0FDFA;
+        border: 1px solid #99F6E4;
+        border-radius: 12px;
+        padding: 0.85rem 1.05rem;
+        margin-bottom: 0.6rem;
+        color: #0F172A;
+        font-size: 0.98rem;
+        line-height: 1.5;
     }
     .step-num {
         display: inline-block;
-        background-color: #10B981;
-        color: #06281E;
+        background-color: #0D9488;
+        color: #FFFFFF;
         font-weight: 800;
-        width: 24px;
-        height: 24px;
-        line-height: 24px;
+        width: 26px;
+        height: 26px;
+        line-height: 26px;
         text-align: center;
         border-radius: 50%;
-        margin-right: 0.65rem;
-        font-size: 0.82rem;
+        margin-right: 0.7rem;
+        font-size: 0.85rem;
     }
 
+    /* Soft Rounded Buttons */
     div.stButton > button {
-        border-radius: 10px;
+        border-radius: 12px;
         font-weight: 600;
+        font-size: 0.95rem;
+        border: 1px solid #CBD5E1;
+        background-color: #FFFFFF;
+        color: #1E293B;
+    }
+    div.stButton > button:hover {
+        border-color: #0D9488;
+        color: #0F766E;
+        background-color: #F0FDFA;
     }
     div.stButton > button[kind="primary"] {
-        background: linear-gradient(135deg, #10B981 0%, #059669 100%);
-        color: #042118;
+        background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+        color: #FFFFFF;
         font-weight: 700;
         border: none;
-        padding: 0.65rem 1.2rem;
-        font-size: 1rem;
-        box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+        padding: 0.7rem 1.25rem;
+        font-size: 1.02rem;
+        box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
     }
     div.stButton > button[kind="primary"]:hover {
+        background: linear-gradient(135deg, #0F766E 0%, #115E59 100%);
         color: #FFFFFF;
     }
     </style>
@@ -398,7 +412,7 @@ def init_session_state():
 init_session_state()
 
 # ==============================================================================
-# 4. HELPER FUNCTIONS & SVG GAUGE RENDERER
+# 4. HELPER FUNCTIONS & SOFT LIGHT SVG GAUGE RENDERER
 # ==============================================================================
 def load_panic_demo(label: str):
     demo = PANIC_CALL_DEMOS[label]
@@ -470,8 +484,8 @@ def format_copyable_report(result: dict) -> str:
 
 
 def render_risk_gauge_svg(score: int, risk_level: str) -> str:
-    color_map = {"HIGH": "#EF4444", "MEDIUM": "#F59E0B", "LOW": "#10B981"}
-    stroke_color = color_map.get(risk_level, "#F59E0B")
+    color_map = {"HIGH": "#DC2626", "MEDIUM": "#D97706", "LOW": "#059669"}
+    stroke_color = color_map.get(risk_level, "#D97706")
     radius = 44
     circumference = 2 * 3.14159 * radius
     clamped = max(0, min(100, score))
@@ -480,12 +494,12 @@ def render_risk_gauge_svg(score: int, risk_level: str) -> str:
     return f"""
     <div style="display:flex; align-items:center; justify-content:center;">
         <svg width="120" height="120" viewBox="0 0 120 120">
-            <circle cx="60" cy="60" r="{radius}" fill="none" stroke="#1E293B" stroke-width="10" />
+            <circle cx="60" cy="60" r="{radius}" fill="none" stroke="#E2E8F0" stroke-width="10" />
             <circle cx="60" cy="60" r="{radius}" fill="none" stroke="{stroke_color}" stroke-width="10"
                 stroke-dasharray="{circumference:.1f}" stroke-dashoffset="{dash_offset:.1f}"
                 stroke-linecap="round" transform="rotate(-90 60 60)" />
-            <text x="60" y="57" text-anchor="middle" fill="#F8FAFC" font-size="24" font-weight="800">{clamped}</text>
-            <text x="60" y="75" text-anchor="middle" fill="#94A3B8" font-size="11" font-weight="600">/ 100</text>
+            <text x="60" y="57" text-anchor="middle" fill="#0F172A" font-size="24" font-weight="800">{clamped}</text>
+            <text x="60" y="75" text-anchor="middle" fill="#64748B" font-size="11" font-weight="600">/ 100</text>
         </svg>
     </div>
     """
@@ -497,8 +511,8 @@ def render_risk_gauge_svg(score: int, risk_level: str) -> str:
 with st.sidebar:
     st.markdown("## 🛡️ About Fraud Shield")
     st.write(
-        "**Fraud Shield** protects panicked users against **AI voice-clone family emergencies**, "
-        "digital arrest threats, prepaid task scams, and UPI phishing by verifying the **situation, GPS check-in, and safe word**."
+        "**Fraud Shield** helps families stay calm and verify suspicious calls or messages "
+        "by checking the **situation, GPS check-in, and family safe word** before sending money."
     )
     st.markdown("### 🚨 Indian Cyber Fraud Helpline")
     st.error(
@@ -506,10 +520,10 @@ with st.sidebar:
         "📞 **Call 1930** immediately (24x7 National Helpline)\n\n"
         "🌐 **Report Online:** [cybercrime.gov.in](https://cybercrime.gov.in/)"
     )
-    st.markdown("### 🔒 Privacy & Architecture Note")
+    st.markdown("### 🔒 Privacy & Safe Handling")
     st.info(
-        "- Audio and messages are processed **in memory only** and **never stored**.\n"
-        "- Mobile browsers sandbox cellular dialer audio, so Fraud Shield uses **Live Speakerphone Co-Pilot** + **Family Circle GPS Check-In**."
+        "- Audio and messages are processed **in memory only** and are **never saved**.\n"
+        "- Do not share passwords, OTPs, or full card numbers."
     )
 
 # ==============================================================================
@@ -518,18 +532,18 @@ with st.sidebar:
 st.markdown(
     """
     <div class="hero-container">
-        <div class="hero-pill">● Bilingual (English / हिंदी) • Verify the Situation, Not the Voice</div>
+        <div class="hero-pill">🛡️ Simple Family Call & Message Safety • English & हिंदी</div>
         <div class="hero-header-row">
-            <svg width="38" height="38" viewBox="0 0 24 24" fill="none">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
                 <path d="M12 2L4 5V11.09C4 16.14 7.41 20.85 12 22C16.59 20.85 20 16.14 20 11.09V5L12 2Z"
-                      fill="#10B981" fill-opacity="0.2" stroke="#10B981" stroke-width="2"/>
-                <path d="M9 12L11 14L15 10" stroke="#34D399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                      fill="#0D9488" fill-opacity="0.16" stroke="#0D9488" stroke-width="2"/>
+                <path d="M9 12L11 14L15 10" stroke="#0F766E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
             <div class="hero-title">FRAUD SHIELD</div>
         </div>
-        <div class="hero-tagline">Spot it. Stop it. Before it costs anything.</div>
+        <div class="hero-tagline">Verify the Situation, Not the Voice.</div>
         <p class="hero-desc">
-            Put a suspicious call on speakerphone—Fraud Shield checks your Family Safe Word and live GPS check-in pin in English or Hindi before you send a single rupee.
+            Received a panicked emergency call or scary message? Check your Family Safe Word and live location pin in one tap before sending money.
         </p>
     </div>
     """,
@@ -538,10 +552,10 @@ st.markdown(
 
 # Family Safe-Word & GPS Safety Circle Vault
 with st.expander(
-    f"🔐 Family Safety Vault  |  {st.session_state.relative_name}  •  Safe Word: {st.session_state.family_safe_word}  •  GPS: {st.session_state.live_gps_location}",
+    f"🔐 Family Safety Setup  |  {st.session_state.relative_name}  •  Safe Word: {st.session_state.family_safe_word}  •  GPS: {st.session_state.live_gps_location}",
     expanded=False,
 ):
-    st.caption("Configure your family's secret code word and trusted Family-Circle GPS check-in pin.")
+    st.caption("Set your family's secret code word and trusted location check-in pin.")
     v_col1, v_col2 = st.columns(2)
     with v_col1:
         st.session_state.relative_name = st.text_input("Family Member Name", value=st.session_state.relative_name)
@@ -577,22 +591,21 @@ is_hi = selected_language == "हिंदी"
 # ==============================================================================
 if st.session_state.view_mode == "analyzer":
     tab_panic, tab_text = st.tabs([
-        "🆘 Live Panic-Call & Voice-Clone Co-Pilot" if not is_hi else "🆘 लाइव पैनिक-कॉल और वॉयस-क्लोन सुरक्षा",
-        "💬 Check SMS / WhatsApp / Task Scam" if not is_hi else "💬 SMS / WhatsApp / जॉब स्कैम जाँचें",
+        "🆘 Check a Panicked Phone Call" if not is_hi else "🆘 घबराहट वाली कॉल जाँचें",
+        "💬 Check an SMS or WhatsApp Message" if not is_hi else "💬 SMS या WhatsApp संदेश जाँचें",
     ])
 
     # ==========================================================================
     # TAB 1 (HIGHLIGHT FEATURE): BILINGUAL LIVE SPEAKERPHONE & VOICE-CLONE CHECKER
     # ==========================================================================
     with tab_panic:
-        # Bilingual Live Speakerphone Prompt Script
         if is_hi:
             st.markdown(
                 f"""
                 <div class="copilot-card">
-                    <strong>📢 लाइव स्पीकरफोन गाइड (कॉल पर यह पूछें):</strong><br>
+                    <strong>📢 कॉल पर यह पूछें (लाइव स्पीकरफोन गाइड):</strong><br>
                     1. फोन को <strong>Speakerphone</strong> पर रखें और नीचे माइक बटन दबाएँ।<br>
-                    2. कॉलर से पूछें: <em>"रुकिए, पहले हमारा फैमिली सेफ-वर्ड (Safe Word) बताइए — <strong>{st.session_state.family_safe_word}</strong> क्या है?"</em><br>
+                    2. कॉलर से पूछें: <em>"रुकिए, पहले हमारा फैमिली सेफ-वर्ड बताइए — <strong>{st.session_state.family_safe_word}</strong> क्या है?"</em><br>
                     3. यदि वे टालें या पैसे मांगें, तो तुरंत रिकॉर्डिंग रोकें।
                 </div>
                 """,
@@ -602,16 +615,16 @@ if st.session_state.view_mode == "analyzer":
             st.markdown(
                 f"""
                 <div class="copilot-card">
-                    <strong>📢 Live Speakerphone Co-Pilot (Ask This Out Loud on the Call):</strong><br>
+                    <strong>📢 What to Ask Out Loud on the Call:</strong><br>
                     1. Put the call on <strong>Speakerphone</strong> and tap the microphone below.<br>
                     2. Ask the caller: <em>"Hold on—tell me our Family Safe Word (<strong>{st.session_state.family_safe_word}</strong>) right now."</em><br>
-                    3. Tap stop as soon as they speak—Fraud Shield will auto-check the transcript & GPS location.
+                    3. Tap stop once they reply—Fraud Shield will check the call and their GPS location.
                 </div>
                 """,
                 unsafe_allow_html=True,
             )
 
-        st.markdown("##### ⚡ 1-Tap Bilingual Panic-Call Demos" if not is_hi else "##### ⚡ 1-क्लिक पैनिक-कॉल डेमो (English / हिंदी)")
+        st.markdown("##### Try a Sample Emergency Call" if not is_hi else "##### उदाहरण कॉल आज़माएँ")
         p_cols = st.columns(2)
         for idx, label in enumerate(PANIC_CALL_DEMOS.keys()):
             with p_cols[idx % 2]:
@@ -623,11 +636,11 @@ if st.session_state.view_mode == "analyzer":
                     args=(label,),
                 )
 
-        st.markdown("##### 🎙️ Step 1: Live Speakerphone Mic or Call Recording" if not is_hi else "##### 🎙️ चरण 1: लाइव स्पीकरफोन माइक या कॉल रिकॉर्डिंग")
+        st.markdown("##### 1. Listen to Call or Upload Recording" if not is_hi else "##### 1. कॉल सुनें या रिकॉर्डिंग डालें")
         st.session_state.auto_copilot = st.checkbox(
-            "⚡ One-Tap Live Co-Pilot: Auto-transcribe, verify & speak warning immediately after recording"
+            "⚡ Auto-check and speak warning aloud right after recording stops"
             if not is_hi
-            else "⚡ वन-टैप लाइव को-पायलट: रिकॉर्डिंग रुकते ही अपने-आप जाँचें और हिंदी/अंग्रेजी में चेतावनी सुनाएँ",
+            else "⚡ रिकॉर्डिंग रुकते ही अपने-आप जाँचें और बोलकर चेतावनी सुनाएँ",
             value=st.session_state.auto_copilot,
         )
 
@@ -637,40 +650,39 @@ if st.session_state.view_mode == "analyzer":
             else None
         )
         uploaded_audio = st.file_uploader(
-            "Or upload call recording (.wav, .mp3, .m4a, .ogg)" if not is_hi else "या कॉल रिकॉर्डिंग अपलोड करें (.wav, .mp3, .m4a, .ogg)",
+            "Or choose a saved call recording (.wav, .mp3, .m4a, .ogg)" if not is_hi else "या कॉल रिकॉर्डिंग चुनें (.wav, .mp3, .m4a, .ogg)",
             type=["wav", "mp3", "m4a", "ogg"],
         )
         active_audio = mic_audio if mic_audio is not None else uploaded_audio
 
         if active_audio is not None:
             st.audio(active_audio)
-            if st.session_state.auto_copilot and mic_audio is not None:
-                with st.spinner("Live Co-Pilot: Transcribing & verifying situation..." if not is_hi else "लाइव को-पायलट: कॉल की जाँच हो रही है..."):
-                    try:
-                        live_text = transcribe_audio(mic_audio)
-                        st.session_state.panic_transcript = live_text
-                        execute_panic_verification(live_text, selected_language, auto_speak=True)
-                    except Exception as err:
-                        st.error(f"Live Co-Pilot error: {err}")
-            else:
-                if st.button("📝 Transcribe & Analyze Audio" if not is_hi else "📝 ऑडियो ट्रांसक्राइब करें और जाँचें", use_container_width=True):
-                    if active_audio.size > 15 * 1024 * 1024:
-                        st.error("Audio exceeds 15 MB limit.")
-                    else:
-                        with st.spinner("Transcribing call audio (English / Hindi / Hinglish)..."):
-                            try:
-                                live_text = transcribe_audio(active_audio)
-                                st.session_state.panic_transcript = live_text
-                                if st.session_state.auto_copilot:
-                                    execute_panic_verification(live_text, selected_language, auto_speak=True)
-                            except Exception as err:
-                                st.error(f"Transcription failed: {err}")
+            audio_sig = f"{active_audio.name}_{active_audio.size}"
+            if st.session_state.get("last_transcribed_sig") != audio_sig:
+                if active_audio.size > 15 * 1024 * 1024:
+                    st.error("Audio exceeds 15 MB limit.")
+                else:
+                    with st.spinner(
+                        "Automatically transcribing call audio..."
+                        if not is_hi
+                        else "कॉल ऑडियो को अपने-आप टेक्स्ट में बदला जा रहा है..."
+                    ):
+                        try:
+                            live_text = transcribe_audio(active_audio)
+                            st.session_state.panic_transcript = live_text
+                            st.session_state.last_transcribed_sig = audio_sig
+                            if st.session_state.auto_copilot:
+                                execute_panic_verification(live_text, selected_language, auto_speak=True)
+                            else:
+                                st.rerun()
+                        except Exception as err:
+                            st.error(f"Could not read audio: {err}")
 
-        st.markdown("##### 🔍 Step 2: Situation Fact-Check" if not is_hi else "##### 🔍 चरण 2: स्थिति की सच्चाई जाँचें (Fact-Check)")
+        st.markdown("##### 2. Quick Call Check" if not is_hi else "##### 2. कॉल के बारे में दो आसान सवाल")
         f_col1, f_col2 = st.columns(2)
         with f_col1:
             st.session_state.ctx_unknown_number = st.checkbox(
-                "📞 Calling from an unknown / new number?" if not is_hi else "📞 अनजान या नए नंबर से कॉल आ रहा है?",
+                "📞 Is this an unknown or new phone number?" if not is_hi else "📞 क्या यह अनजान या नया नंबर है?",
                 value=st.session_state.ctx_unknown_number,
             )
         with f_col2:
@@ -681,48 +693,48 @@ if st.session_state.view_mode == "analyzer":
                 "Verified — Caller gave exact Safe Word",
             ]
             st.session_state.ctx_safe_word = st.selectbox(
-                f"🔑 Safe Word ('{st.session_state.family_safe_word}') Status",
+                f"🔑 Did they say '{st.session_state.family_safe_word}'?",
                 options=safe_word_options,
                 index=safe_word_options.index(st.session_state.ctx_safe_word)
                 if st.session_state.ctx_safe_word in safe_word_options
                 else 0,
             )
 
-        st.markdown("##### 📝 Step 3: Call Transcript (English / हिंदी / Hinglish)" if not is_hi else "##### 📝 चरण 3: कॉलर क्या कह रहा है?")
+        st.markdown("##### 3. What Did the Caller Say?" if not is_hi else "##### 3. कॉलर ने क्या कहा?")
         st.session_state.panic_transcript = st.text_area(
             "Call transcript",
             value=st.session_state.panic_transcript,
             height=130,
             label_visibility="collapsed",
-            placeholder="Transcript appears here after recording/uploading audio, or paste what the caller said...",
+            placeholder="What the caller said will appear here, or you can type it briefly...",
         )
 
         p_btn1, p_btn2 = st.columns([3.2, 1])
         with p_btn1:
             run_panic_check = st.button(
-                "🛡️ Verify Situation & GPS Now" if not is_hi else "🛡️ अभी स्थिति और लोकेशन जाँचें",
+                "🛡️ Check If This Call Is Safe" if not is_hi else "🛡️ जाँचें कि यह कॉल सुरक्षित है या नहीं",
                 type="primary",
                 use_container_width=True,
             )
         with p_btn2:
-            st.button("🗑️ Clear", key="clear_panic", use_container_width=True, on_click=clear_all)
+            st.button("Clear", key="clear_panic", use_container_width=True, on_click=clear_all)
 
         if run_panic_check:
             cleaned_transcript = st.session_state.panic_transcript.strip()
             if not cleaned_transcript:
-                st.warning("Click a Panic-Call Demo above, record/upload audio, or type what the caller said.")
+                st.warning("Please tap a sample call above, record audio, or type what the caller said.")
             else:
-                with st.spinner("Verifying GPS check-in, safe-word status, and transcript..."):
+                with st.spinner("Checking call details and GPS location..."):
                     try:
                         execute_panic_verification(cleaned_transcript, selected_language, auto_speak=False)
                     except Exception as err:
-                        st.error(f"Verification failed: {err}")
+                        st.error(f"Could not complete check: {err}")
 
     # ==========================================================================
     # TAB 2 (SUPPORTING FEATURES): DIGITAL ARREST, TASK SCAMS, BANK KYC & UPI
     # ==========================================================================
     with tab_text:
-        st.markdown("##### ⚡ Other Indian Scam Examples (Click to Load)")
+        st.markdown("##### Try a Sample Suspicious Message")
         demo_cols = st.columns(2)
         for idx, label in enumerate(TEXT_SCAM_DEMOS.keys()):
             with demo_cols[idx % 2]:
@@ -734,7 +746,7 @@ if st.session_state.view_mode == "analyzer":
                     args=(label,),
                 )
 
-        st.markdown("##### 📩 Paste Suspicious SMS, WhatsApp, or Job/Investment Offer")
+        st.markdown("##### Paste the Message You Received")
         st.session_state.message_source = st.selectbox(
             "Where did you receive this?",
             options=["WhatsApp", "SMS", "Telegram", "Email", "Other"],
@@ -749,21 +761,21 @@ if st.session_state.view_mode == "analyzer":
             height=150,
             max_chars=4000,
             label_visibility="collapsed",
-            placeholder="Paste any suspicious Digital Arrest notice, Telegram prepaid task offer, Bank KYC link, or UPI request...",
+            placeholder="Paste any suspicious Police/CBI threat, job offer, bank KYC link, or payment request here...",
         )
 
         t_btn1, t_btn2 = st.columns([3.2, 1])
         with t_btn1:
-            run_text_check = st.button("🔍 Analyze Message", type="primary", use_container_width=True)
+            run_text_check = st.button("🔍 Check Message", type="primary", use_container_width=True)
         with t_btn2:
-            st.button("🗑️ Clear", key="clear_text", use_container_width=True, on_click=clear_all)
+            st.button("Clear", key="clear_text", use_container_width=True, on_click=clear_all)
 
         if run_text_check:
             cleaned_text = st.session_state.input_text.strip()
             if not cleaned_text:
                 st.warning("Please paste a message or select one of the examples above.")
             else:
-                with st.spinner("Analyzing message patterns with Gemini AI..."):
+                with st.spinner("Checking message..."):
                     try:
                         st.session_state.analysis_result = analyze_scam(
                             cleaned_text,
@@ -776,7 +788,7 @@ if st.session_state.view_mode == "analyzer":
                         st.session_state.view_mode = "results"
                         st.rerun()
                     except Exception as err:
-                        st.error(f"Analysis failed: {err}")
+                        st.error(f"Could not complete check: {err}")
 
 elif st.session_state.view_mode == "results" and st.session_state.analysis_result:
     # ==========================================================================
@@ -787,7 +799,6 @@ elif st.session_state.view_mode == "results" and st.session_state.analysis_resul
     risk_score = int(res.get("risk_score", 50))
     badge_class = {"HIGH": "risk-high", "MEDIUM": "risk-medium", "LOW": "risk-low"}.get(risk_level, "risk-medium")
 
-    # Auto-play spoken warning if Live Co-Pilot triggered it
     if st.session_state.tts_audio_bytes:
         st.audio(st.session_state.tts_audio_bytes, format="audio/mp3", autoplay=st.session_state.auto_play_tts)
         st.session_state.auto_play_tts = False
@@ -801,8 +812,8 @@ elif st.session_state.view_mode == "results" and st.session_state.analysis_resul
         st.markdown(f'<div class="risk-badge {badge_class}">🚨 {risk_level} RISK</div>', unsafe_allow_html=True)
         st.markdown(f"#### {res.get('scam_category', 'Suspicious Activity')}")
         st.caption(
-            f"Detected Language: **{res.get('detected_language', 'Unknown')}** &nbsp;•&nbsp; "
-            f"Output: **{res.get('output_language', selected_language)}**"
+            f"Language: **{res.get('detected_language', 'Unknown')}** &nbsp;•&nbsp; "
+            f"Explanation: **{res.get('output_language', selected_language)}**"
         )
     st.markdown("</div>", unsafe_allow_html=True)
 
@@ -814,17 +825,17 @@ elif st.session_state.view_mode == "results" and st.session_state.analysis_resul
         st.markdown(
             f"""
             <div class="gps-mismatch-card">
-                <div class="gps-header">📍 GPS LOCATION MISMATCH DETECTED — SITUATION DOES NOT MATCH</div>
+                <div class="gps-header">📍 Location Mismatch Found — Caller Is Not Where They Claim</div>
                 <div class="gps-grid">
                     <div class="gps-cell-real">
-                        <div style="color:#6EE7B7; font-size:0.75rem; font-weight:700; text-transform:uppercase;">✅ Trusted Phone GPS Check-In</div>
-                        <div style="color:#FFFFFF; font-size:1.05rem; font-weight:800; margin-top:0.2rem;">{st.session_state.live_gps_location}</div>
-                        <div style="color:#A7F3D0; font-size:0.8rem; margin-top:0.2rem;">{st.session_state.relative_name}'s real phone pin</div>
+                        <div style="color:#065F46; font-size:0.78rem; font-weight:700;">✅ Real Phone GPS Location</div>
+                        <div style="color:#0F172A; font-size:1.08rem; font-weight:800; margin-top:0.2rem;">{st.session_state.live_gps_location}</div>
+                        <div style="color:#047857; font-size:0.84rem; margin-top:0.2rem;">{st.session_state.relative_name}'s trusted phone</div>
                     </div>
                     <div class="gps-cell-fake">
-                        <div style="color:#FCA5A5; font-size:0.75rem; font-weight:700; text-transform:uppercase;">🚨 Caller Claimed Location</div>
-                        <div style="color:#FFFFFF; font-size:1.05rem; font-weight:800; margin-top:0.2rem;">{claimed_loc}</div>
-                        <div style="color:#FECACA; font-size:0.8rem; margin-top:0.2rem;">Conflicts with live check-in!</div>
+                        <div style="color:#B91C1C; font-size:0.78rem; font-weight:700;">🚨 Caller Claimed Location</div>
+                        <div style="color:#0F172A; font-size:1.08rem; font-weight:800; margin-top:0.2rem;">{claimed_loc}</div>
+                        <div style="color:#B91C1C; font-size:0.84rem; margin-top:0.2rem;">Does not match live location</div>
                     </div>
                 </div>
             </div>
@@ -832,19 +843,19 @@ elif st.session_state.view_mode == "results" and st.session_state.analysis_resul
             unsafe_allow_html=True,
         )
 
-    # 3. Big Calm-Down & Hang-Up Callback Box
+    # 3. Calm-Down & Hang-Up Callback Box
     if risk_level in ("HIGH", "MEDIUM"):
         callback_line = (
-            f"<strong>📞 Hang up immediately and call {st.session_state.relative_name} on their saved number: "
+            f"<strong>📞 Hang up now and call {st.session_state.relative_name} on their saved number: "
             f"<code>{st.session_state.relative_phone}</code></strong><br>"
             f"Ask for your secret Family Safe Word (<code>{st.session_state.family_safe_word}</code>) before sending any money."
             if st.session_state.is_panic_call_mode
-            else "<strong>🛑 Do NOT transfer money, share OTPs/UPI PINs, or call back any number inside this message.</strong>"
+            else "<strong>🛑 Do NOT send money, share OTPs/UPI PINs, or call any number written in this message.</strong>"
         )
         st.markdown(
             f"""
             <div class="callback-box">
-                <div class="callback-title">🛑 {res.get('verdict_headline', 'STOP — Do Not Send Money Yet')}</div>
+                <div class="callback-title">🛑 {res.get('verdict_headline', 'Pause — Do Not Send Money Yet')}</div>
                 <div class="callback-sub">{callback_line}</div>
             </div>
             """,
@@ -853,22 +864,22 @@ elif st.session_state.view_mode == "results" and st.session_state.analysis_resul
 
     if st.session_state.is_panic_call_mode:
         st.info(
-            "🎙️ **Why Situation Verification Works:** Even if a scammer clones a relative's voice in English or Hindi, "
-            "they fail the **GPS Check-In**, **Family Safe-Word**, and **Saved-Number Callback** check."
+            "💡 **Why This Helps:** Even if a scammer copies a family member's voice, "
+            "they cannot pass your **Location Check**, **Family Safe Word**, and **Saved-Number Callback**."
         )
 
     if risk_level == "LOW":
         st.warning(
-            "⚠️ **Stay Cautious:** A LOW risk score does **not** prove a call or message is genuine. "
-            "Never share OTPs or transfer money without verifying independently."
+            "⚠️ **Stay Careful:** A low risk score does not guarantee safety. "
+            "Never share OTPs or send money without checking directly with your family member."
         )
 
     # 4. Plain-Language Explanation
-    st.markdown("#### 📋 Plain-Language Explanation")
+    st.markdown("#### 📋 What This Means")
     st.markdown(f'<div class="summary-card">{res.get("summary", "")}</div>', unsafe_allow_html=True)
 
     # 5. Numbered Action Steps
-    st.markdown("#### ✅ What You Should Do Right Now")
+    st.markdown("#### ✅ What You Should Do Now")
     for idx, action in enumerate(res.get("recommended_actions", []), 1):
         st.markdown(
             f'<div class="action-step"><span class="step-num">{idx}</span>{action}</div>',
@@ -878,12 +889,12 @@ elif st.session_state.view_mode == "results" and st.session_state.analysis_resul
     # 6. Red Flags & Evidence
     red_flags = res.get("red_flags", [])
     if red_flags:
-        st.markdown("#### 🚩 Warning Signals Detected")
+        st.markdown("#### 🚩 Warning Signs Found")
         for flag in red_flags:
             st.markdown(
                 f"""
                 <div class="flag-card">
-                    <div class="flag-indicator">⚠️ {flag.get('indicator', 'Suspicious Signal')}</div>
+                    <div class="flag-indicator">⚠️ {flag.get('indicator', 'Warning Sign')}</div>
                     <div class="flag-evidence">"{flag.get('evidence', '')}"</div>
                     <p class="flag-reason">{flag.get('reason', '')}</p>
                 </div>
@@ -919,7 +930,7 @@ elif st.session_state.view_mode == "results" and st.session_state.analysis_resul
             st.rerun()
 
     if listen_clicked:
-        with st.spinner("Generating spoken guidance..."):
+        with st.spinner("Preparing spoken guidance..."):
             st.session_state.tts_audio_bytes = generate_speech(
                 res.get("verdict_headline", "") + ". " + res.get("summary", ""),
                 res.get("recommended_actions", []),
@@ -928,9 +939,9 @@ elif st.session_state.view_mode == "results" and st.session_state.analysis_resul
             if st.session_state.tts_audio_bytes:
                 st.rerun()
             else:
-                st.warning("Audio playback temporarily unavailable.")
+                st.warning("Spoken audio is temporarily unavailable.")
 
     if show_copy:
         st.code(format_copyable_report(res), language="text")
 
-    st.caption(f"ℹ️ {res.get('uncertainty_note', 'AI output is an indicator, not proof.')}")
+    st.caption(f"ℹ️ {res.get('uncertainty_note', 'This is an AI-assisted safety check, not legal proof.')}")
